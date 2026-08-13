@@ -41,12 +41,26 @@ def calcular_total(itens, desconto_percentual=0, cupom_devops=False):
 
 if __name__ == "__main__":
     itens = [
-        (10.0, 2),
-        (5.5, 3),
+        (100, 1),
     ]
 
-    codigo_cupom = input("Digite o cupom de desconto (deixe em branco se nao tiver): ")
-    desconto = obter_desconto_do_cupom(codigo_cupom if codigo_cupom else None)
-    total = calcular_total(itens, desconto_percentual=desconto)
+    desconto_promocao = float(
+        input("Digite o desconto da promoção (%): ")
+    )
+
+    codigo_cupom = input(
+        "Digite o cupom de desconto (deixe em branco se nao tiver): "
+    )
+
+    desconto_cupom = obter_desconto_do_cupom(
+        codigo_cupom if codigo_cupom else None
+    )
+
+    desconto_total = desconto_promocao + desconto_cupom
+
+    total = calcular_total(
+        itens,
+        desconto_percentual=desconto_total
+    )
 
     print(f"Total: {total}")
